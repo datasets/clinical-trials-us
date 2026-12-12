@@ -1,7 +1,7 @@
 {
   "name": "clinical-trials-us",
-  "title": "Clinical Trials US",
-  "description": "Sample XML records from ClinicalTrials.gov and extraction tooling for trial metadata.",
+  "title": "ClinicalTrials.gov Sample Records",
+  "description": "Two sample records from ClinicalTrials.gov, the US registry of clinical studies in people, one with posted results and one without, plus notes and a script for extracting the full registry yourself.",
   "profile": "data-package",
   "licenses": [
     {
