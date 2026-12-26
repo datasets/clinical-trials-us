@@ -1,7 +1,7 @@
 {
   "name": "clinical-trials-us",
   "title": "ClinicalTrials.gov Sample Records",
-  "description": "Two sample records from ClinicalTrials.gov, the US registry of clinical studies in people, one with posted results and one without, plus notes and a script for extracting the full registry yourself.",
+  "description": "Two sample records from ClinicalTrials.gov, the US registry of clinical studies in people, one with posted results and one without. The registry itself holds more than 600,000 studies, and the page explains how to get them all.",
   "profile": "data-package",
   "licenses": [
     {

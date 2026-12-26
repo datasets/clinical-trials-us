@@ -1,39 +1,18 @@
 <a className="gh-badge" href="https://datahub.io/core/clinical-trials-us"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Two sample records from ClinicalTrials.gov, the US registry of clinical studies in people, one with posted results and one without, plus notes and a script for extracting the full registry yourself.
+Two sample records from ClinicalTrials.gov, the US registry of clinical studies in people, one with posted results and one without. The registry itself holds more than 600,000 studies, and the page explains how to get them all.
 
-[ClinicalTrials.gov](https://clinicaltrials.gov/) is a registry and results database of publicly and privately supported clinical studies of human participants conducted around the world.
+US law has required most drug and device trials to be registered at [ClinicalTrials.gov](https://clinicaltrials.gov/) since 2007, under the [FDA Amendments Act](https://clinicaltrials.gov/policy/fdaaa-801-final-rule).
 
-Deposit in this database [has been required][required] since September 2007 for
-all "applicable clinical trials" as per [FDAAA 801][].
+## Data
 
-[required]: http://www.clinicaltrials.gov/ct2/manage-recs/fdaaa#WhichTrialsMustBeRegistered
-[FDAAA 801]: http://www.gpo.gov/fdsys/pkg/PLAW-110publ85/pdf/PLAW-110publ85.pdf#page=82
+* `data/NCT00000102.xml`: a study without results
+* `data/NCT01101477.xml`: a study with results
 
-## Getting the data
+Both are in the XML format the site used until 2024.
 
-1. Go to http://www.clinicaltrials.gov/
-2. Search (no query) to get all results
-3. Hit download and select all results
-4. Wait while 542 Mb zip file downloads `search_results.zip`
-5. unzip - you now have 2.3Gb of clinical trials xml
-6. Use the scripts - see below
+## Get the full registry
 
-### Data Structure
+ClinicalTrials.gov now offers its records as JSON through a [free API](https://clinicaltrials.gov/data-api/api), with no key needed. For example, [this address](https://clinicaltrials.gov/api/v2/studies/NCT01101477) returns the second sample record. In December 2026 it held about 617,000 studies, of which about 82,000 had posted results. In February 2013 it held 140,000, and 8,000 had results.
 
-It's XML. Here's the XSD: http://clinicaltrials.gov/ct2/html/images/info/public.xsd.
-
-Sample records:
-
-* data/NCT00000102.xml (without results)
-* data/NCT01101477.xml (with results)
-
-### Data Stats
-
-139848 XML files as of 2013-02-02.
-
-As of Feb 1st 2013 only 8,044 trials included posted-results.
-
-### Scripts
-
-Node.js script in extract.js - still under development.
+`extract.js` is an unfinished script for the old XML format and does not read the JSON.
